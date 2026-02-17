@@ -1,0 +1,17 @@
+# Installers
+Miniconda*.sh
+
+# Python
+__pycache__/
+*.pyc
+
+# Training outputs
+runs/
+*.pt
+events.out.tfevents.*
+
+# Data
+data/
+
+# OS junk
+*:Zone.Identifier
