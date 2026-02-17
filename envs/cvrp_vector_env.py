@@ -19,29 +19,46 @@ def dist(loc1, loc2):
 
 class CVRPVectorEnv(gym.Env):
     def __init__(self, *args, **kwargs):
+        # 1️⃣ Get vehicle type from kwargs (or default)
+        self.vehicle_type = kwargs.pop("vehicle_type", "truck")
+
+        # 2️⃣ Capacity map
+        vehicle_capacity_map = {
+            "bike": 10,
+            "motor": 20,
+            "truck": 40
+        }
+
+        # 3️⃣ Validate vehicle type
+        if self.vehicle_type not in vehicle_capacity_map:
+            raise ValueError(f"Unknown vehicle_type {self.vehicle_type}")
+
+        # 4️⃣ Set capacity based on vehicle type
+        self.capacity_limit = vehicle_capacity_map[self.vehicle_type]
+
+        # 5️⃣ Other environment defaults
         self.max_nodes = 50
-        self.capacity_limit = 40
         self.n_traj = 50
-        # if eval_data==True, load from 'test' set, the '0'th data
         self.eval_data = False
         self.eval_partition = "test"
         self.eval_data_idx = 0
         self.demand_limit = 10
+
+        # 6️⃣ Assign any other kwargs dynamically
         assign_env_config(self, kwargs)
 
+        # 7️⃣ Observation & action spaces
         obs_dict = {"observations": spaces.Box(low=0, high=1, shape=(self.max_nodes, 2))}
         obs_dict["depot"] = spaces.Box(low=0, high=1, shape=(2,))
         obs_dict["demand"] = spaces.Box(low=0, high=1, shape=(self.max_nodes,))
-        obs_dict["action_mask"] = spaces.MultiBinary(
-            [self.n_traj, self.max_nodes + 1]
-        )  # 1: OK, 0: cannot go
+        obs_dict["action_mask"] = spaces.MultiBinary([self.n_traj, self.max_nodes + 1])
         obs_dict["last_node_idx"] = spaces.MultiDiscrete([self.max_nodes + 1] * self.n_traj)
         obs_dict["current_load"] = spaces.Box(low=0, high=1, shape=(self.n_traj,))
-
         self.observation_space = spaces.Dict(obs_dict)
         self.action_space = spaces.MultiDiscrete([self.max_nodes + 1] * self.n_traj)
         self.reward_space = None
 
+        # 8️⃣ Reset environment
         self.reset()
 
     def seed(self, seed):

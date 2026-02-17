@@ -40,11 +40,12 @@ def parse_args():
         help="the OR problem we are trying to solve, it will be passed to the agent")
     parser.add_argument("--env-id", type=str, default="cvrp-v0",
         help="the id of the environment")
+    parser.add_argument("--vehicle-type", type=str, default="truck", help="Type of vehicle: bike, motor, or truck")
     parser.add_argument("--env-entry-point", type=str, default="envs.cvrp_vector_env:CVRPVectorEnv",
         help="the path to the definition of the environment, for example `envs.cvrp_vector_env:CVRPVectorEnv` if the `CVRPVectorEnv` class is defined in ./envs/cvrp_vector_env.py")
     parser.add_argument("--total-timesteps", type=int, default=6_000_000_000,
         help="total timesteps of the experiments")
-    parser.add_argument("--learning-rate", type=float, default=1e-3,
+    parser.add_argument("--learning-rate", type=float, default=1e-4,
         help="the learning rate of the optimizer")
     parser.add_argument("--weight-decay", type=float, default=0,
         help="the weight decay of the optimizer")
@@ -148,9 +149,24 @@ if __name__ == "__main__":
     )
 
     # training env setup
-    envs = SyncVectorEnv([make_env(args.env_id, args.seed + i) for i in range(args.num_envs)])
-    # evaluation env setup: 1.) from a fix dataset, or 2.) generated with seed
-   # 1.) use test instance from a fix dataset
+    
+    #original: envs = SyncVectorEnv([make_env(args.env_id, args.seed + i) for i in range(args.num_envs)])
+    envs = SyncVectorEnv([
+    make_env(args.env_id, args.seed + i, cfg={"vehicle_type": args.vehicle_type})
+    for i in range(args.num_envs)
+])
+    #original:
+    # test_envs = SyncVectorEnv(
+    #     [
+    #         make_env(
+    #             args.env_id,
+    #             args.seed + i,
+    #             cfg={"eval_data": True, "eval_partition": "eval", "eval_data_idx": i},
+    #         )
+    #         for i in range(args.n_test)
+    #     ]
+    # )
+    
     test_envs = SyncVectorEnv(
         [
             make_env(
@@ -161,6 +177,7 @@ if __name__ == "__main__":
             for i in range(args.n_test)
         ]
     )
+
 #     # 2.) use generated evaluation instance instead
 #     import logging
 #     logging.warning('Using generated evaluation instance. For benchmarking, please download the fix dataset.')

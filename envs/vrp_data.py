@@ -3,7 +3,7 @@ import pickle
 
 import numpy as np
 
-root_dir = "/home/cwan5/OR/attention-learn-to-route/data/vrp/"
+root_dir = "/home/freddmo/RLOR/data/vrp/"
 
 
 def load(filename, root_dir=root_dir):

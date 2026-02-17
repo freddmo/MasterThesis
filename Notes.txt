@@ -1,0 +1,33 @@
+The goal to change the repositoy is 1st lets change the cehicle type to see the routing behaviour
+the training results without breaking RLOR or PPO
+
+lets define the change:
+Bike        → capacity = 10
+Motorcycle → capacity = 20
+Truck       → capacity = 40  (current default)
+
+
+Debo notar el route length, los nodos que fueron visitados, el grafico.
+
+decidi poner mas metricas:
+
+
+
+
+<All keys matched successfully>
+A route of length -11.283475875854492
+The route is:
+ [ 0 16 32 27  7 30 23 38 40  2 11  0  9 10 19 36 35  4  5 18  0 25 42 43
+ 48 21 37 31 50  0 13  8 41 17 12 46  0  3  6 44  0 22 26 49 34 33 28  0
+  1 14 29 39 47  0 20 24 45 15  0  0]
+/home/freddmo/miniconda3/envs/rlor/bin/python
+matplotlib-inline             0.1.6
+WARNING: There was an error checking the latest version of pip.
+<matplotlib.collections.LineCollection at 0x7fd41e63daf0>
+
+Metrics for this run:
+Total route length       : -11.283
+Number of depot returns  : 9
+Number of steps          : 59
+Length per customer      : -0.221
+Best–mean gap (POMO)     : -0.657
