@@ -1,17 +1,13 @@
 # Installers
 Miniconda*.sh
 
-# Python
+# Python cache
 __pycache__/
 *.pyc
 
 # Training outputs
 runs/
-*.pt
 events.out.tfevents.*
 
-# Data
+# Data folder (large datasets)
 data/
-
-# OS junk
-*:Zone.Identifier
